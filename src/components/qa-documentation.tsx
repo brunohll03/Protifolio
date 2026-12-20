@@ -1,0 +1,10 @@
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { FileText, ClipboardList, Bug, Map, Calculator, ChartNoAxesCombined, ArrowUpRight, BookOpen } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { documents } from '@/data/documentation';
+
+const icons = [ClipboardList, FileText, Bug, Map, Calculator, ChartNoAxesCombined];
+export function QADocumentation() {
+  return <section id="documentacao" className="section documentation-section"><div className="section-heading"><div><span className="eyebrow"><span>03 /</span> QUALIDADE TAMBÉM SE DOCUMENTA</span><h2>Do cenário à evidência.</h2></div><p>O raciocínio por trás de cada teste, organizado.<br className="desktop-break" /> Explore os documentos do laboratório.</p></div><div className="documentation-layout"><div className="doc-aside"><div className="doc-aside-icon"><BookOpen size={25} /></div><h3>Um laboratório.<br />Toda a documentação.</h3><p>Requisitos claros, cenários reproduzíveis e descobertas que viram aprendizado.</p><div className="doc-aside-stats"><strong>06</strong><span>documentos de QA</span></div><small>Os relatórios usam dados ilustrativos.<br />Comece pelos requisitos; deixe<br />o gabarito para o final.</small><a href="#laboratorio">Voltar ao laboratório <ArrowUpRight size={14} /></a></div><Accordion type="single" collapsible className="doc-accordion">{documents.map((doc, index) => { const Icon = icons[index] ?? FileText; return <AccordionItem value={doc.id} key={doc.id}><AccordionTrigger className="doc-trigger"><span className="doc-item-icon"><Icon size={20} /></span><span className="doc-item-copy"><strong>{doc.label}</strong><small>{doc.description}</small></span><span className="doc-tag">{doc.tag}</span></AccordionTrigger><AccordionContent><div className="markdown-document"><ReactMarkdown remarkPlugins={[remarkGfm]}>{doc.content}</ReactMarkdown></div></AccordionContent></AccordionItem>; })}</Accordion></div></section>;
+}

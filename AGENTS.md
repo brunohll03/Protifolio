@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Use the existing TanStack Start React stack, with reusable portfolio/laboratory components and client-safe QA document data, to keep presentation separate from training logic.
+- Keep the deliberately vulnerable banking simulation entirely in React memory with fictional accounts; never connect it to real authentication, banking, private data, or a server endpoint.
+- Preserve intentional laboratory defects with explicit OWASP 2021 comments and regression tests; distinguish them from defects in the portfolio itself.

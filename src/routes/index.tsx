@@ -1,23 +1,22 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute } from '@tanstack/react-router';
+import { ArrowDown, ArrowRight, ArrowUpRight, Bug, Check, Code2, FlaskConical, Terminal, CheckCheck } from 'lucide-react';
+import { CareerTimeline } from '@/components/career-timeline';
+import { BankLab } from '@/components/bank-lab';
+import { QADocumentation } from '@/components/qa-documentation';
+import { portfolioName } from '@/data/career';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'Bruno Henrique — Portfólio de QA & Laboratório de Bugs' },
+    { name: 'description', content: 'Uma trajetória em qualidade de software, um laboratório bancário simulado e documentação completa de QA para praticar testes.' },
+    { property: 'og:title', content: 'Bruno Henrique — Qualidade além do óbvio' },
+    { property: 'og:description', content: 'Explore minha trajetória, encontre bugs em um banco simulado e conheça o raciocínio por trás dos testes.' },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <><a href="#conteudo" className="skip-link">Pular para o conteúdo</a><header className="site-header"><a href="#inicio" className="brand" aria-label="Bruno Henrique, início"><span className="brand-mark">bh<span>.</span></span><span>{portfolioName}<small>QUALITY ASSURANCE</small></span></a><nav aria-label="Navegação principal"><a href="#trajetoria">Trajetória</a><a href="#laboratorio">Laboratório <span className="nav-dot" /></a><a href="#documentacao">Documentação</a></nav><a className="header-cta" href="#laboratorio">Vamos testar <ArrowUpRight size={16} /></a></header><main id="conteudo"><section id="inicio" className="hero section"><div className="hero-copy"><span className="hero-kicker"><span /> UM OLHAR ATENTO FAZ A DIFERENÇA</span><h1>Qualidade vai<br />além do <span>óbvio<span className="hero-period">.</span></span></h1><p>Sou {portfolioName}. Este é meu espaço para compartilhar<br className="desktop-break" /> minha jornada em QA, explorar falhas e transformar<br className="desktop-break" /> curiosidade em software melhor.</p><div className="hero-actions"><a href="#laboratorio" className="button-primary">Explorar laboratório <FlaskConical size={17} /></a><a href="#trajetoria" className="button-secondary">Conheça minha trajetória <ArrowRight size={16} /></a></div><div className="hero-caption"><span><CheckCheck size={15} /> Testar. Aprender. Evoluir.</span><span className="caption-divider" /><span>Uma jornada de 2016 a 2026</span></div></div><div className="hero-art" aria-label="Ilustração de um cenário de teste"><div className="art-grid" /><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="floating-badge badge-code"><Code2 size={18} /><span>olhar crítico</span></div><div className="code-window"><div className="code-window-top"><span className="window-dots"><i /><i /><i /></span><span>qualidade.spec.ts</span><Terminal size={13} /></div><div className="code-body"><div><span className="line-number">01</span><code><span className="syntax-keyword">describe</span>(<span className="syntax-string">'Além do óbvio'</span>, () =&gt; {'{'}</code></div><div><span className="line-number">02</span><code>  <span className="syntax-keyword">it</span>(<span className="syntax-string">'encontra novas perspectivas'</span>,</code></div><div><span className="line-number">03</span><code>    () =&gt; {'{'}</code></div><div><span className="line-number">04</span><code>      <span className="syntax-keyword">const</span> olhar = <span className="syntax-string">'curioso'</span>;</code></div><div><span className="line-number">05</span><code>      <span className="syntax-keyword">expect</span>(olhar).toBe(<span className="syntax-string">'atento'</span>);</code></div><div><span className="line-number">06</span><code>    {'}'});</code></div><div><span className="line-number">07</span><code>{'}'});</code></div></div><div className="code-result"><span><Bug size={14} /> Há sempre algo a descobrir.</span><span>01 cenário</span></div></div><div className="floating-badge badge-check"><span className="check-icon"><Check size={18} /></span><div><strong>Mais que encontrar bugs.</strong><small>Construir confiança.</small></div></div><span className="art-coordinate">EST. 2016 — EM CONSTANTE EVOLUÇÃO</span></div></section><div className="hero-divider"><span>O detalhe muda tudo.</span><a href="#trajetoria" aria-label="Ir para minha trajetória"><ArrowDown size={16} /></a><span>SCROLL PARA EXPLORAR</span></div><CareerTimeline /><BankLab /><QADocumentation /><section className="closing-section section"><span className="eyebrow">CURIOSIDADE É O PRIMEIRO PASSO.</span><h2>O próximo bug está<br />esperando um bom olhar.</h2><a href="#laboratorio" className="button-primary">Começar uma exploração <ArrowUpRight size={17} /></a><span className="closing-code">{'<qualidade />'}</span></section></main><footer className="site-footer"><div><span className="footer-brand">bh.</span><span>© 2026 {portfolioName}<small>Feito com curiosidade e atenção aos detalhes.</small></span></div><p>PORTFÓLIO DE QA <span>/</span> LABORATÓRIO DE APRENDIZADO</p><a href="#inicio">Voltar ao topo <ArrowUpRight size={14} /></a></footer></>;
 }
