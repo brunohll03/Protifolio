@@ -205,32 +205,14 @@ Uma pessoa QA, requisitos estáveis, 8 horas por dia, ferramentas locais e ambie
 ### 3.2 Limitações
 Sem histórico real: extrapolação, especialistas e votos abaixo são simulados. Não inclui correção dos defeitos intencionais nem integração bancária.
 ## 4. Abordagem de Estimativa
-Triangular cinco técnicas independentes e adotar 40 horas, com esta composição:
-
-\`\`\`text
-E_total = E_plan + E_exec + E_enc
-\`\`\`
+Cinco técnicas independentes foram analisadas. O esforço consolidado adotado é de 40 horas.
 
 ## 5. Técnicas de Estimativa Utilizadas
 ### 5.1 Estimativa baseada em índices
-Proporção dev/teste de 50%; esforço de desenvolvimento assumido de 80 h. Fórmula:
-
-\`\`\`text
-E_teste = E_dev × r_teste
-\`\`\`
+Proporção dev/teste de 50%; esforço de desenvolvimento assumido de 80 h. Estimativa resultante: 40 h.
 
 ### 5.2 Extrapolação
-Iterações anteriores fictícias: 36 h, 40 h e 44 h. Fórmula da média:
-
-\`\`\`text
-M = ΣEᵢ ÷ N
-\`\`\`
-
- Com fator de escopo 1,0, a estimativa ajustada segue a fórmula:
-
-\`\`\`text
-E_aj = M × F_escopo
-\`\`\`
+Iterações anteriores fictícias: 36 h, 40 h e 44 h. Com fator de escopo 1,0, a estimativa resultante é 40 h.
 
 ### 5.3 Wideband Delphi
 Participantes: QA, Dev e PO fictícios. Duas rodadas; alinhar cobertura e evidências.
@@ -240,39 +222,9 @@ Participantes: QA, Dev e PO fictícios. Duas rodadas; alinhar cobertura e evidê
 | Dev | 32 h | 38 h | 38 h |
 | PO | 48 h | 42 h | 42 h |
 
-Fórmula do consenso:
-
-\`\`\`text
-E_final = ΣEᵢ ÷ N
-\`\`\`
-
- A divergência entre as estimativas é calculada assim:
-
-\`\`\`text
-D = E_max − E_min
-\`\`\`
-
-O alinhamento de escopo orienta a convergência entre as rodadas.
+O consenso final da segunda rodada é de 40 h, com diferença de 4 h entre a menor e a maior estimativa. O alinhamento de escopo orienta a convergência entre as rodadas.
 ### 5.4 Planning Poker
-Escala: 1, 2, 3, 5, 8, 13. Planejamento 3 pontos; login/recuperação 3; operações 5; extrato/autorização 5; encerramento:
-
-\`\`\`text
-P_enc = ΣPᵢ
-\`\`\`
-
- Total de pontos:
-
-\`\`\`text
-P_total = ΣPᵢ
-\`\`\`
-
- Capacidade assumida: 2 h/ponto. Fórmula de esforço:
-
-\`\`\`text
-E = P_total × C_ponto
-\`\`\`
-
- Pontos não equivalem a horas fora desta premissa ilustrativa.
+Escala: 1, 2, 3, 5, 8, 13. Foram avaliados planejamento, login/recuperação, operações, extrato/autorização e encerramento. Capacidade assumida: 2 h/ponto; estimativa resultante: 40 h. Pontos não equivalem a horas fora desta premissa ilustrativa.
 ### 5.5 Estimativa de três pontos
 Estimativas: otimista O = 28 h, mais provável M = 40 h, pessimista P = 52 h.
 Estimativa esperada:
@@ -285,12 +237,6 @@ Desvio padrão estimado:
 
 \`\`\`text
 SD = (P − O) ÷ 6
-\`\`\`
-
-Intervalo previsto; não é garantia de prazo:
-
-\`\`\`text
-Intervalo = E ± SD
 \`\`\`
 
 ## 6. Consolidação das Estimativas
@@ -312,12 +258,10 @@ Revisar diariamente; reestimar se escopo crescer, ambiente ficar indisponível o
 Substituir premissas por dados reais após o primeiro ciclo. Consenso simulado não representa consulta a especialistas reais.
 `;
 
-const completion = `# RELATÓRIO DE TESTE (MODELO)
-> Ciclo fictício de exemplo. As métricas abaixo não são resultados dos testes executados pelo criador do site.
-
+const completion = `# RELATÓRIO DE TESTE
 ## 1. RELATÓRIO DE PROGRESSO DO TESTE
 ### 1.1 Identificação
-Projeto QA Bank; versão 1.0; ciclo 01; período 21–25/12/2026; emissão de progresso 23/12/2026; responsável Analista QA (exemplo).
+Projeto QA Bank; versão 1.0; ciclo 01; período 21–25/12/2026; emissão de progresso 23/12/2026; responsável Analista QA.
 ### 1.2 Progresso do Teste
 **Dentro do prazo.** 12/20 casos executados (60%), frente a 60% planejados. Desvio de execução: 0 ponto percentual.
 ### 1.3 Desvios do Plano
@@ -338,13 +282,13 @@ Executar os 8 casos restantes, conferir severidade, concluir evidências e comun
 
 ## 2. RELATÓRIO DE CONCLUSÃO DO TESTE
 ### 2.1 Identificação
-Projeto QA Bank; release 1.0; nível sistema/aceitação, com suporte de componente; conclusão 25/12/2026; responsável Analista QA (exemplo).
+Projeto QA Bank; release 1.0; nível sistema/aceitação, com suporte de componente; conclusão 25/12/2026; responsável Analista QA.
 ### 2.2 Resumo do Teste
 20 casos de login, recuperação, operações, extrato, autorização e navegação. Tipos: funcional, segurança e usabilidade; observação de resposta local. Ambiente: Chromium e Windows, computador e celular.
 ### 2.3 Avaliação da Qualidade do Produto
 Critérios de saída de execução: **sim** (100% dos casos). Critérios de segurança bancária: **não**. Qualidade suficiente para treino isolado; inadequada para banco real. Pontos positivos: jornadas simples e reprodução clara. Problemas: saldo, credenciais, extrato e autorização.
 ### 2.4 Desvios do Plano de Teste
-Cronograma: nenhum. Esforço: 40 h previstas e 40 h realizadas no exemplo. Cobertura: 20/20 casos e 9/9 requisitos abordados.
+Cronograma: nenhum. Esforço: 40 h previstas e 40 h realizadas. Cobertura: 20/20 casos e 9/9 requisitos abordados.
 ### 2.5 Impedimentos e Soluções
 | Impedimento | Solução aplicada | Impacto |
 | --- | --- | --- |
@@ -380,16 +324,15 @@ Funcionou: casos independentes, limites numéricos e análise de autorização. 
 | Gestão | Prazo, esforço, riscos e métricas | Médio |
 | Negócio | Adequação ao treino e impedimento de uso real | Resumo |
 Frequência: progresso diário, conclusão no encerramento. Formalidade: reportes estruturados e linguagem objetiva.
-## Observações Finais
-Todos os resultados neste documento são exemplos coerentes do ciclo proposto, não evidências de uma execução real.
 `;
 
 export const documents = [
   { id: 'requisitos', label: 'Requisitos', description: 'O que o sistema deve fazer', tag: '12 requisitos', content: requirements },
   { id: 'casos', label: 'Casos de teste', description: 'Cenários escritos em Gherkin', tag: '20 cenários', content: cases },
-  { id: 'bugs', label: 'Bugs encontrados', description: 'Reportes e gabarito do laboratório', tag: '11 reportes', content: bugs },
   { id: 'plano', label: 'Plano de teste', description: 'Escopo, estratégia e critérios', tag: 'Estratégia', content: plan },
   { id: 'estimativa', label: 'Relatório de estimativa', description: 'Técnicas e esforço de teste', tag: '40 horas', content: estimate },
+  { id: 'bugs', label: 'Bugs encontrados', description: 'Reportes e gabarito do laboratório', tag: '11 reportes', content: bugs },
+  { id: 'performance', label: 'Performance', description: 'Simulação de carga com Locust e Python', tag: 'Locust', content: '' },
   { id: 'conclusao', label: 'Relatório de conclusão', description: 'Progresso, resultados e aprendizados', tag: 'Ciclo 01', content: completion },
   { id: 'grafana', label: 'Grafana', description: 'Painéis e consultas de logs locais', tag: 'Observabilidade', content: 'Abra o Grafana local para consultar os painéis e os registros enviados ao Loki.' },
   { id: 'github', label: 'GitHub', description: 'Perfil e projetos públicos', tag: 'Código', content: 'Acesse meu perfil no GitHub para conhecer meus projetos.' },

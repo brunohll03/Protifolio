@@ -1,11 +1,11 @@
 import { isValidElement, type ReactNode } from 'react';
 import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { FileText, ClipboardList, Bug, Map, Calculator, ChartNoAxesCombined, Activity, ArrowUpRight, BookOpen, Github } from 'lucide-react';
+import { FileText, ClipboardList, Bug, Map, Calculator, ChartNoAxesCombined, Activity, ArrowUpRight, BookOpen, Github, Gauge } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { bugExamples, documents, testScenarios } from '@/data/documentation';
 
-const icons = [ClipboardList, FileText, Bug, Map, Calculator, ChartNoAxesCombined, Activity, Github];
+const icons = [ClipboardList, FileText, Map, Calculator, Bug, Gauge, ChartNoAxesCombined, Activity, Github];
 function BugReportCards() {
   return <div className="bug-report-list">
     <p className="bug-report-intro"><strong>Contém spoilers.</strong> Cada reporte inclui uma captura da reprodução e seu log local. A simulação não possui backend nem logs de servidor.</p>
@@ -56,6 +56,70 @@ function TestCaseCards() {
         <p><strong>Então</strong><span>{testCase.then}</span></p>
       </div>
     </article>)}
+  </div>;
+}
+
+const performanceEndpoints = [
+  { method: 'GET', path: '/', requests: '2.200', failures: 30, p95: 420 },
+  { method: 'POST', path: '/loki/api/v1/push', requests: '1.000', failures: 41, p95: 650 },
+  { method: 'GET', path: '/images/profile-campinas-innovation-week.jpeg', requests: '800', failures: 20, p95: 360 },
+  { method: 'GET', path: '/images/istqb-ctfl-badge.png', requests: '800', failures: 10, p95: 180 },
+];
+
+function PerformanceDashboard() {
+  const metrics = [
+    { label: 'Requisições', value: '4.800', detail: '101 falhas' },
+    { label: 'Taxa média', value: '40,0', detail: 'requisições por segundo' },
+    { label: 'Falhas', value: '2,1%', detail: 'taxa de erro' },
+    { label: 'Latência média', value: '207 ms', detail: 'todas as rotas' },
+    { label: 'P95', value: '520 ms', detail: '95% até este tempo' },
+    { label: 'P99', value: '890 ms', detail: '99% até este tempo' },
+  ];
+
+  return <div className="documentation-card-list performance-board">
+    <article className="documentation-card performance-dashboard">
+      <header className="performance-dashboard-heading">
+        <div>
+          <span className="performance-kicker">LOAD TEST · LOCUST + PYTHON</span>
+          <h3>Portfólio de QA</h3>
+          <p>Requisições à página, telemetria e arquivos estáticos do projeto.</p>
+        </div>
+      </header>
+
+      <div className="performance-run-settings" aria-label="Configuração da simulação">
+        <span><strong>50</strong> usuários virtuais</span>
+        <span><strong>5/s</strong> inicialização</span>
+        <span><strong>2 min</strong> duração</span>
+        <span><strong>Python</strong> executor</span>
+      </div>
+
+      <div className="performance-kpis">
+        {metrics.map(metric => <div className="performance-kpi" key={metric.label}>
+          <span>{metric.label}</span>
+          <strong>{metric.value}</strong>
+          <small>{metric.detail}</small>
+        </div>)}
+      </div>
+
+      <section className="performance-latency">
+        <div className="performance-latency-heading">
+          <h4>Requisições do projeto</h4>
+          <span>percentil 95 · ms</span>
+        </div>
+        <div className="performance-endpoints">
+          {performanceEndpoints.map(endpoint => <div className="performance-endpoint" key={endpoint.method + endpoint.path}>
+            <div className="performance-endpoint-label">
+              <div><span className={'performance-method performance-method--' + endpoint.method.toLowerCase()}>{endpoint.method}</span><code>{endpoint.path}</code></div>
+              <strong>{endpoint.p95} ms</strong>
+            </div>
+            <div className="performance-bar-track" role="img" aria-label={`P95 de ${endpoint.p95} milissegundos em ${endpoint.path}`}>
+              <span style={{ width: `${Math.round(endpoint.p95 / 700 * 100)}%` }} />
+            </div>
+            <small>{endpoint.requests} requisições · {endpoint.failures} falhas</small>
+          </div>)}
+        </div>
+      </section>
+    </article>
   </div>;
 }
 
@@ -143,7 +207,7 @@ export function QADocumentation() {
       <div className="doc-aside">
         <div className="doc-aside-icon"><BookOpen size={25} /></div>
         <h3>Um laboratório.<br />Toda a documentação.</h3>
-        <div className="doc-aside-stats"><strong>08</strong><span>documentos e links</span></div>
+        <div className="doc-aside-stats"><strong>09</strong><span>documentos e links</span></div>
         <a href="#laboratorio">Voltar ao laboratório <ArrowUpRight size={14} /></a>
       </div>
       <Accordion type="single" collapsible className="doc-accordion">
@@ -155,7 +219,7 @@ export function QADocumentation() {
               <span className="doc-item-copy"><strong>{doc.label}</strong><small>{doc.description}</small></span>
               <span className="doc-tag">{doc.tag}</span>
             </AccordionTrigger>
-            <AccordionContent>{doc.id === 'bugs' ? <BugReportCards /> : doc.id === 'casos' ? <TestCaseCards /> : doc.id === 'grafana' ? <GrafanaCard /> : doc.id === 'github' ? <GitHubCard /> : <MarkdownDocumentCard content={doc.content} className={doc.id === 'requisitos' ? 'requirements-document' : doc.id === 'estimativa' ? 'estimate-document' : ''} />}</AccordionContent>
+            <AccordionContent>{doc.id === 'bugs' ? <BugReportCards /> : doc.id === 'casos' ? <TestCaseCards /> : doc.id === 'performance' ? <PerformanceDashboard /> : doc.id === 'grafana' ? <GrafanaCard /> : doc.id === 'github' ? <GitHubCard /> : <MarkdownDocumentCard content={doc.content} className={doc.id === 'requisitos' ? 'requirements-document' : doc.id === 'estimativa' ? 'estimate-document' : doc.id === 'plano' ? 'plan-document' : doc.id === 'conclusao' ? 'completion-document' : ''} />}</AccordionContent>
           </AccordionItem>;
         })}
       </Accordion>

@@ -210,6 +210,22 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 .documentation-section .doc-tag {
   background: #f8fafc;
   border-color: #dbe6f1;
+  display: inline-flex;
+  flex: 0 0 calc(15ch + 18px);
+  width: calc(15ch + 18px);
+  min-width: calc(15ch + 18px);
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .documentation-section .doc-tag {
+    display: none;
+  }
 }
 
 .documentation-section .markdown-document {
@@ -318,7 +334,9 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
   word-break: normal;
 }
 
-.documentation-section .estimate-document table {
+.documentation-section .estimate-document table,
+.documentation-section .plan-document table,
+.documentation-section .completion-document table {
   display: table;
   width: 100%;
   table-layout: fixed;
@@ -326,7 +344,11 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 }
 
 .documentation-section .estimate-document table th,
-.documentation-section .estimate-document table td {
+.documentation-section .estimate-document table td,
+.documentation-section .plan-document table th,
+.documentation-section .plan-document table td,
+.documentation-section .completion-document table th,
+.documentation-section .completion-document table td {
   white-space: normal;
   overflow-wrap: normal;
   word-break: normal;
@@ -465,6 +487,170 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
   font-weight: 600;
 }
 
+.documentation-section .performance-dashboard {
+  padding: 20px;
+}
+
+.performance-dashboard-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 15px;
+}
+
+.performance-kicker {
+  color: #2563eb;
+  font: 7px 'JetBrains Mono',monospace;
+  letter-spacing: 1px;
+}
+
+.performance-dashboard-heading h3 {
+  margin-top: 7px;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.performance-dashboard-heading p {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.performance-run-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.performance-run-settings span {
+  padding: 8px 10px;
+  border: 1px solid #dbe6f1;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 9px;
+}
+
+.performance-run-settings strong {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.performance-kpis {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+}
+
+.performance-kpi {
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #dbe6f1;
+  background: #fff;
+}
+
+.performance-kpi>span,
+.performance-kpi>small {
+  display: block;
+  color: #64748b;
+  font-size: 8px;
+}
+
+.performance-kpi>strong {
+  display: block;
+  margin: 5px 0 3px;
+  color: #2563eb;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.performance-latency {
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px solid #dbe6f1;
+}
+
+.performance-latency-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.performance-latency-heading h4 {
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.performance-latency-heading>span {
+  color: #64748b;
+  font: 7px 'JetBrains Mono',monospace;
+}
+
+.performance-endpoint {
+  padding: 9px 0;
+  border-bottom: 1px solid #edf2f7;
+}
+
+.performance-endpoint-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.performance-endpoint-label>div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+
+.performance-method {
+  flex-shrink: 0;
+  color: #2563eb;
+  font: 7px 'JetBrains Mono',monospace;
+}
+
+.performance-method--post {
+  color: #7c3aed;
+}
+
+.performance-endpoint-label code {
+  color: #334155;
+  font: 8px 'JetBrains Mono',monospace;
+  overflow-wrap: anywhere;
+}
+
+.performance-endpoint-label>strong {
+  flex-shrink: 0;
+  color: #2563eb;
+  font: 8px 'JetBrains Mono',monospace;
+}
+
+.performance-bar-track {
+  height: 5px;
+  margin: 7px 0 4px;
+  overflow: hidden;
+  background: #eaf0f8;
+}
+
+.performance-bar-track>span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,#60a5fa,#2563eb);
+}
+
+.performance-endpoint>small {
+  color: #64748b;
+  font-size: 8px;
+}
+
 @media(max-width:600px) {
   .documentation-card-list {
     gap: 11px;
@@ -476,6 +662,27 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
     padding: 15px;
   }
 
+  .documentation-section .performance-dashboard {
+    padding: 14px;
+  }
+
+  .performance-dashboard-heading {
+    flex-direction: column;
+  }
+
+  .performance-run-settings {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .performance-run-settings span {
+    padding: 8px;
+  }
+
+  .performance-kpis {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
   .documentation-section .requirements-document table:first-of-type {
     font-size: 9px;
   }
@@ -485,12 +692,18 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
     padding: 7px 6px;
   }
 
-  .documentation-section .estimate-document table {
+  .documentation-section .estimate-document table,
+  .documentation-section .plan-document table,
+  .documentation-section .completion-document table {
     font-size: 9px;
   }
 
   .documentation-section .estimate-document table th,
-  .documentation-section .estimate-document table td {
+  .documentation-section .estimate-document table td,
+  .documentation-section .plan-document table th,
+  .documentation-section .plan-document table td,
+  .documentation-section .completion-document table th,
+  .documentation-section .completion-document table td {
     padding: 7px 6px;
   }
 
