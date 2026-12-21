@@ -1,47 +1,106 @@
-# Portfólio de QA e laboratório bancário
+# Portfólio | Analista de QA
 
-Aplicação React 19 + TypeScript, usando TanStack Start e Vite. Todo o laboratório é fictício e roda em memória React. Não há banco real, contas reais, backend ou persistência. Recarregar a página reinicia os dados.
+## Sobre o projeto
 
-## Executar localmente
+Este projeto tem como objetivo apresentar meu portfólio profissional como Analista de Quality Assurance (QA), reunindo minha trajetória profissional, competências técnicas e conhecimentos práticos em qualidade de software.
 
-Requisitos: Bun instalado e uma versão atual do navegador.
+A aplicação disponibiliza um laboratório bancário fictício e interativo, desenvolvido para demonstrar práticas de testes de software, identificação de defeitos, validação de requisitos, documentação e segurança de aplicações.
 
-```sh
-bun install
-bun run dev --host 0.0.0.0 --port 8080
+## Objetivos
+
+- Apresentar minha trajetória e experiências profissionais.
+- Demonstrar conhecimentos em qualidade de software.
+- Aplicar técnicas de testes funcionais, exploratórios e de regressão.
+- Elaborar cenários de teste utilizando BDD e Gherkin.
+- Demonstrar práticas de automação de testes.
+- Documentar defeitos e evidências de testes.
+- Explorar vulnerabilidades com base no OWASP Top 10.
+
+## Laboratório bancário
+
+O laboratório consiste em uma aplicação bancária simulada, com defeitos intencionalmente implementados para demonstrar atividades de Quality Assurance.
+
+### Funcionalidades
+
+- Autenticação de usuários.
+- Recuperação de senha.
+- Consulta de saldo.
+- Operações de saque e depósito.
+- Consulta de extrato bancário.
+- Validação de regras de negócio.
+- Identificação de defeitos e vulnerabilidades.
+
+## Documentação de QA
+
+- Documentação de requisitos.
+- 20 cenários de teste utilizando BDD/Gherkin.
+- 11 relatórios de defeitos.
+- Relatório de estimativa de testes.
+- Relatórios de acompanhamento e resultados.
+- Testes automatizados de regressão.
+
+## Tecnologias utilizadas
+
+- React 19
+- TypeScript
+- TanStack Start
+- Vite
+- Bun
+- CSS
+
+## Metodologias e práticas
+
+- Quality Assurance (QA)
+- Software Testing
+- Test Automation
+- Behavior Driven Development (BDD)
+- Gherkin
+- Exploratory Testing
+- Regression Testing
+- Security Testing
+- OWASP Top 10
+
+## Executando o projeto localmente
+
+### Instalação e inicialização
+
+```bash
+bun install # Instala as dependências
+bun run dev --host 0.0.0.0 --port 8080 # Inicia a aplicação
 ```
 
-Abra http://localhost:8080. Para verificar a lógica:
+Acesse: http://localhost:8080
 
-```sh
-bun run test
+### Execução dos testes automatizados
+
+```bash
+bun run test # Executa os testes automatizados
 ```
 
-Para gerar a aplicação de produção: `bun run build`. A publicação gerenciada acontece pelo Lovable.
+### Build da aplicação
 
-## Estrutura
+```bash
+bun run build # Gera a versão de produção
+```
 
-- `src/routes/index.tsx`: página principal e metadados.
-- `src/routes/__root.tsx`: documento HTML, fontes e estilos globais.
-- `src/components/career-timeline.tsx`: linha do tempo e cards.
-- `src/components/bank-lab.tsx`: login, recuperação, painel e extrato simulados.
-- `src/components/qa-documentation.tsx`: seis documentos expansíveis.
-- `src/data/career.ts`: campos editáveis dos marcos de carreira.
-- `src/data/documentation.ts`: requisitos, 20 casos Gherkin, 11 reportes e três relatórios.
-- `src/lib/bank.ts`: regras deliberadamente defeituosas, com comentários OWASP Top 10 (2021).
-- `src/test/bank.test.ts`: regressão que preserva os defeitos do exercício.
-- `src/styles.css`: identidade visual e adaptação para celular.
+## Credenciais do laboratório
 
-## Personalização
+| Usuário | Senha |
+|---|---|
+| qa | teste123 |
 
-Preencha o nome, descrição e URL de foto de cada marco em `src/data/career.ts`. Os textos iniciais são indicações de preenchimento, não fatos da trajetória. Não foram inventados empresas, cargos ou experiências.
+A credencial `admin/admin` é intencionalmente insegura e representa um bug do laboratório; não a utilize como acesso de teste.
 
-## Laboratório
+## Considerações
 
-Credenciais **fictícias e públicas**: `admin` / `admin` ou `qa` / `teste123`. Conta própria: `0001`; outra conta: `0002`. Saldo inicial: R$ 1.000,00. Use “Reiniciar laboratório” entre casos.
+Este projeto possui finalidade exclusivamente profissional, educacional e demonstrativa.
 
-Falhas deliberadas: saque maior que saldo; valores negativos e zero; centavos truncados; extrato sem última operação; recuperação que revela senha; enumeração de usuários; tentativas ilimitadas; credenciais fictícias no código; conta alheia sem verificação. Os testes de regressão confirmam essas falhas; os cenários Gherkin descrevem o resultado seguro esperado. Esses dois objetivos são diferentes.
+Todas as credenciais, operações bancárias, contas e métricas apresentadas no laboratório são fictícias. A aplicação funciona em memória, sem integração com sistemas bancários reais ou persistência de dados.
 
-As mensagens, credenciais, contas e relatórios são apenas educacionais. Os relatórios de estimativa e conclusão contêm datas, custos, papéis e métricas ilustrativos; não são registros reais de execução.
+Os defeitos e vulnerabilidades foram implementados intencionalmente para demonstrar práticas de qualidade e segurança de software.
 
-**Não reutilize estas regras para autenticação, dinheiro ou dados reais.** Não há execução de entrada como HTML, acesso externo ou endpoint vulnerável.
+## Autor
+
+**Bruno Henrique de Almeida Lima**
+
+Analista de QA | Software Testing | Test Automation | Artificial Intelligence | Cybersecurity
