@@ -1,0 +1,58 @@
+services:                                         # Define os serviços do projeto
+
+  # ==================== LOKI ====================
+
+  loki:                                           # Serviço de armazenamento de logs
+    image: grafana/loki:3.7.0                      # Imagem e versão do Loki
+    container_name: loki                          # Nome do contêiner
+    ports:                                        # Configuração de portas
+      - "127.0.0.1:3100:3100"                     # Porta de acesso local ao Loki
+    volumes:                                      # Configuração de armazenamento
+      - ./loki/loki-config.yml:/etc/loki/loki-config.yml:ro # Arquivo de configuração
+      - loki-data:/tmp/loki                        # Armazenamento persistente dos logs
+    command: -config.file=/etc/loki/loki-config.yml # Carrega a configuração do Loki
+    restart: unless-stopped                       # Reinicialização automática
+
+  # =================== GRAFANA ==================
+
+  grafana:                                        # Serviço de visualização dos logs
+    image: grafana/grafana:13.4.0-ubuntu            # Imagem e versão do Grafana
+    container_name: grafana                        # Nome do contêiner
+    ports:                                        # Configuração de portas
+      - "127.0.0.1:3000:3000"                     # Porta de acesso local ao Grafana
+    volumes:                                      # Configuração de armazenamento
+      - grafana-data:/var/lib/grafana              # Preserva dashboards e configurações
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+    depends_on:                                   # Define as dependências do serviço
+      - loki                                      # Inicializa o Loki antes do Grafana
+    restart: unless-stopped                       # Reinicialização automática
+
+  # ==================== ALLOY ===================
+
+  alloy:                                          # Serviço de coleta de logs
+    image: grafana/alloy:v1.19.2                   # Imagem e versão do Alloy
+    container_name: alloy                          # Nome do contêiner
+    ports:                                        # Configuração de portas
+      - "127.0.0.1:12345:12345"                   # Porta de acesso local ao Alloy
+    volumes:                                      # Configuração de armazenamento
+      - ./alloy/config.alloy:/etc/alloy/config.alloy:ro # Arquivo de configuração
+      - ./logs:/var/log/app:ro                    # Compartilha os logs da aplicação
+      - alloy-data:/var/lib/alloy/data            # Preserva o estado da coleta
+      - /var/run/docker.sock:/var/run/docker.sock:ro # Permite ler logs dos contêineres Docker
+    command:                                      # Argumentos de inicialização
+      - run                                       # Executa o Alloy
+      - --server.http.listen-addr=0.0.0.0:12345  # Habilita a interface web
+      - --storage.path=/var/lib/alloy/data         # Diretório de armazenamento interno
+      - /etc/alloy/config.alloy                   # Carrega a configuração do Alloy
+    depends_on:                                   # Define as dependências do serviço
+      - loki                                      # Inicializa o Loki antes do Alloy
+    restart: unless-stopped                       # Reinicialização automática
+
+# ==================== VOLUMES ====================
+
+volumes:                                          # Define os volumes persistentes
+  loki-data:                                      # Armazena os logs recebidos pelo Loki
+  grafana-data:                                   # Armazena dashboards e configurações
+  alloy-data:                                     # Armazena o estado da coleta de logs

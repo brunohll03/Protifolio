@@ -1,43 +1,47 @@
 export const bugExamples = [
-  { id: 'BUG-01', title: 'Saque acima do saldo', steps: ['Entrar com admin/admin.', 'Informar saque de R$ 1.500,00 com saldo inicial de R$ 1.000,00.', 'Confirmar a operação.'], expected: 'Recusar saque por saldo insuficiente.', actual: 'Saldo passa a −R$ 500,00.', severity: 'Alta', mapping: 'A04 — Design inseguro' },
-  { id: 'BUG-02', title: 'Saque negativo aumenta o saldo', steps: ['Entrar com admin/admin.', 'Selecionar saque e digitar −100.', 'Confirmar a operação.'], expected: 'Recusar valor negativo.', actual: 'Saldo aumenta de R$ 1.000,00 para R$ 1.100,00.', severity: 'Alta', mapping: 'A04 — Design inseguro' },
-  { id: 'BUG-03', title: 'Depósito negativo reduz o saldo', steps: ['Entrar com admin/admin.', 'Selecionar depósito e digitar −100.', 'Confirmar a operação.'], expected: 'Aceitar somente valores positivos.', actual: 'Saldo cai para R$ 900,00.', severity: 'Alta', mapping: 'A04 — Design inseguro' },
-  { id: 'BUG-04', title: 'Operação de valor zero é aceita', steps: ['Entrar com admin/admin.', 'Digitar 0 no depósito.', 'Confirmar e realizar uma segunda operação para consultar o extrato.'], expected: 'Recusar valor igual a zero.', actual: 'Uma transação de R$ 0,00 é registrada.', severity: 'Baixa', mapping: 'A04 — Design inseguro' },
-  { id: 'BUG-05', title: 'Arredondamento incorreto de centavos', steps: ['Reiniciar laboratório e entrar com admin/admin.', 'Depositar 1,15.', 'Comparar saldo com R$ 1.001,15.'], expected: 'Saldo de R$ 1.001,15.', actual: 'Saldo de R$ 1.001,14 por truncamento do ponto flutuante.', severity: 'Média', mapping: 'Defeito funcional de precisão' },
-  { id: 'BUG-06', title: 'Extrato omite a operação mais recente', steps: ['Entrar com admin/admin.', 'Depositar R$ 100,00.', 'Abrir o extrato.'], expected: 'Exibir o depósito recém-realizado.', actual: 'O depósito só aparece após uma segunda operação.', severity: 'Média', mapping: 'Defeito funcional de atualização' },
-  { id: 'BUG-07', title: 'Recuperação revela senha de admin', steps: ['Na tela de login, clicar em “Esqueci minha senha”.', 'Informar admin, sem comprovar identidade.', 'Solicitar recuperação.'], expected: 'Exigir verificação de identidade e nunca revelar senha.', actual: 'Exibe “Usuário admin encontrado. Sua senha é: admin”.', severity: 'Crítica', mapping: 'A07 — Falhas de identificação e autenticação' },
-  { id: 'BUG-08', title: 'Mensagens permitem enumerar usuários', steps: ['Abrir a recuperação de senha.', 'Consultar admin.', 'Consultar inexistente e comparar mensagens.'], expected: 'Mensagem genérica independente da existência da conta.', actual: 'Revela quais usuários existem e menciona a tabela de clientes.', severity: 'Média', mapping: 'A07 — Falhas de identificação e autenticação' },
-  { id: 'BUG-09', title: 'Tentativas de login ilimitadas', steps: ['Informar admin com senha errada dez vezes.', 'Informar admin/admin.', 'Submeter novamente.'], expected: 'Aplicar proteção contra tentativas repetidas.', actual: 'Nenhum bloqueio; credencial correta entra normalmente.', severity: 'Alta', mapping: 'A07 — Falhas de identificação e autenticação' },
-  { id: 'BUG-10', title: 'Credenciais fictícias expostas no cliente', steps: ['Abrir o código do laboratório.', 'Localizar mockUsers em src/lib/bank.ts.', 'Ler a senha fictícia do administrador.'], expected: 'Em um sistema real, não disponibilizar credenciais no cliente.', actual: 'admin/admin e qa/teste123 estão em texto claro; neste laboratório são dados fictícios públicos.', severity: 'Alta', mapping: 'A02 — Falhas criptográficas / A07 — Autenticação' },
-  { id: 'BUG-11', title: 'Operação em conta de outro titular', steps: ['Entrar com qa/teste123, titular da conta 0001.', 'Escolher a conta 0002 — Outro titular.', 'Efetuar saque de R$ 100,00.'], expected: 'Impedir operação em conta de outro titular.', actual: 'A transação é registrada para 0002, sem verificar propriedade.', severity: 'Crítica', mapping: 'A01 — Quebra de controle de acesso' },
+  { id: 'BUG-01', title: 'Saque acima do saldo', steps: ['Entrar com qa/teste123.', 'Informar saque de R$ 1.500,00 com saldo inicial de R$ 1.000,00.', 'Confirmar a operação.'], expected: 'Recusar saque por saldo insuficiente.', actual: 'Saldo passa a −R$ 500,00.', severity: 'Alta', mapping: 'A04 — Design inseguro', screenshot: '/images/bug-evidence/BUG-01.jpg', log: '[local] operation=withdraw account=0001 amount=1500.00\n[local] balance_before=1000.00 balance_after=-500.00 status=accepted' },
+  { id: 'BUG-02', title: 'Saque negativo aumenta o saldo', steps: ['Entrar com qa/teste123.', 'Selecionar saque e digitar −100.', 'Confirmar a operação.'], expected: 'Recusar valor negativo.', actual: 'Saldo aumenta de R$ 1.000,00 para R$ 1.100,00.', severity: 'Alta', mapping: 'A04 — Design inseguro', screenshot: '/images/bug-evidence/BUG-02.jpg', log: '[local] operation=withdraw account=0001 amount=-100.00\n[local] balance_before=1000.00 balance_after=1100.00 status=accepted' },
+  { id: 'BUG-03', title: 'Depósito negativo reduz o saldo', steps: ['Entrar com qa/teste123.', 'Selecionar depósito e digitar −100.', 'Confirmar a operação.'], expected: 'Aceitar somente valores positivos.', actual: 'Saldo cai para R$ 900,00.', severity: 'Alta', mapping: 'A04 — Design inseguro', screenshot: '/images/bug-evidence/BUG-03.jpg', log: '[local] operation=deposit account=0001 amount=-100.00\n[local] balance_before=1000.00 balance_after=900.00 status=accepted' },
+  { id: 'BUG-04', title: 'Operação de valor zero é aceita', steps: ['Entrar com qa/teste123.', 'Digitar 0 no depósito.', 'Confirmar e realizar uma segunda operação para consultar o extrato.'], expected: 'Recusar valor igual a zero.', actual: 'Uma transação de R$ 0,00 é registrada.', severity: 'Baixa', mapping: 'A04 — Design inseguro', screenshot: '/images/bug-evidence/BUG-04.jpg', log: '[local] operation=deposit account=0001 amount=0.00\n[local] balance=1000.00 transaction_id=1 status=recorded' },
+  { id: 'BUG-05', title: 'Arredondamento incorreto de centavos', steps: ['Reiniciar laboratório e entrar com qa/teste123.', 'Depositar 1,15.', 'Comparar saldo com R$ 1.001,15.'], expected: 'Saldo de R$ 1.001,15.', actual: 'Saldo de R$ 1.001,14 por truncamento do ponto flutuante.', severity: 'Média', mapping: 'Defeito funcional de precisão', screenshot: '/images/bug-evidence/BUG-05.jpg', log: '[local] operation=deposit account=0001 requested=1.15 booked=1.14\n[local] balance_before=1000.00 balance_after=1001.14 status=accepted' },
+  { id: 'BUG-06', title: 'Extrato omite a operação mais recente', steps: ['Entrar com qa/teste123.', 'Depositar R$ 100,00.', 'Abrir o extrato.'], expected: 'Exibir o depósito recém-realizado.', actual: 'O depósito só aparece após uma segunda operação.', severity: 'Média', mapping: 'Defeito funcional de atualização', screenshot: '/images/bug-evidence/BUG-06.jpg', log: '[local] operation=deposit account=0001 amount=100.00 balance=1100.00\n[local] transactions=1 statement_rows=0 newest_transaction=omitted' },
+  { id: 'BUG-07', title: 'Recuperação revela senha de admin', steps: ['Na tela de login, clicar em “Esqueci minha senha”.', 'Informar admin, sem comprovar identidade.', 'Solicitar recuperação.'], expected: 'Exigir verificação de identidade e nunca revelar senha.', actual: 'Exibe “Usuário admin encontrado. Sua senha é: admin”.', severity: 'Crítica', mapping: 'A07 — Falhas de identificação e autenticação', screenshot: '/images/bug-evidence/BUG-07.jpg', log: '[local] recovery username=admin identity_verified=false\n[local] response="Usuário admin encontrado. Sua senha é: admin" status=password_disclosed' },
+  { id: 'BUG-08', title: 'Mensagens permitem enumerar usuários', steps: ['Abrir a recuperação de senha.', 'Consultar admin.', 'Consultar inexistente e comparar mensagens.'], expected: 'Mensagem genérica independente da existência da conta.', actual: 'Revela quais usuários existem e menciona a tabela de clientes.', severity: 'Média', mapping: 'A07 — Falhas de identificação e autenticação', screenshot: '/images/bug-evidence/BUG-08.jpg', log: '[local] recovery username=admin account_found=true\n[local] recovery username=inexistente account_found=false response="Usuário inexistente não encontrado na tabela de clientes."' },
+  { id: 'BUG-09', title: 'Tentativas de login ilimitadas', steps: ['Informar admin com senha errada dez vezes.', 'Informar admin/admin.', 'Submeter novamente.'], expected: 'Aplicar proteção contra tentativas repetidas.', actual: 'Nenhum bloqueio; credencial correta entra normalmente.', severity: 'Alta', mapping: 'A07 — Falhas de identificação e autenticação', screenshot: '/images/bug-evidence/BUG-09.jpg', log: '[local] username=admin failed_password_attempts=10 lockout=false\n[local] next_attempt password_valid=true result=authenticated role=Administrador' },
+  { id: 'BUG-10', title: 'Credencial padrão admin/admin aceita', steps: ['Na tela de login, informar admin/admin.', 'Submeter o formulário.'], expected: 'Rejeitar a credencial padrão insegura.', actual: 'O acesso de administrador é concedido com admin/admin; a senha fraca também está embutida no código do cliente.', severity: 'Alta', mapping: 'A07 — Falhas de identificação e autenticação / A02 — Falhas criptográficas', screenshot: '/images/bug-evidence/BUG-10.jpg', log: '[local] authenticate username=admin password=admin\n[local] result=authenticated role=Administrador credential_source=client_mock' },
+  { id: 'BUG-11', title: 'Operação em conta de outro titular', steps: ['Entrar com qa/teste123, titular da conta 0001.', 'Escolher a conta 0002 — Outro titular.', 'Efetuar saque de R$ 100,00.'], expected: 'Impedir operação em conta de outro titular.', actual: 'A transação é registrada para 0002, sem verificar propriedade.', severity: 'Crítica', mapping: 'A01 — Quebra de controle de acesso', screenshot: '/images/bug-evidence/BUG-11.jpg', log: '[local] username=qa owner_account=0001 selected_account=0002\n[local] operation=withdraw amount=100.00 balance_after=900.00 ownership_check=false status=accepted' },
 ];
 
-const requirements = `## Requisitos funcionais
-| ID | Requisito | Critério de aceitação |
-| --- | --- | --- |
-| RF01 | Login com usuário e senha fictícios | admin/admin e qa/teste123 entram; senha incorreta é recusada |
-| RF02 | Recuperação de senha | Exigir comprovação de identidade, não revelar senha nem existência do usuário |
-| RF03 | Consultar saldo | Iniciar em R$ 1.000,00 e refletir corretamente as operações |
-| RF04 | Depositar | Aceitar somente valor positivo, mantendo centavos |
-| RF05 | Sacar | Aceitar somente valor positivo menor ou igual ao saldo |
-| RF06 | Consultar extrato e saques | Exibir todas as operações, inclusive a mais recente, e permitir filtro de saques |
-| RF07 | Autorizar operações | Permitir somente conta do titular autenticado |
-| RF08 | Encerrar sessão | Voltar ao login, sem perder o saldo da sessão do laboratório |
-| RF09 | Reiniciar laboratório | Restaurar saldo, transações e login para uma rodada independente |
+const requirements = `## Requisitos do QA Bank
+Os requisitos abaixo descrevem o comportamento esperado. O laboratório os viola deliberadamente em pontos específicos.
 
-## Requisitos não funcionais
-- Interface em português, utilizável em computador e celular.
-- Dados inteiramente fictícios, sem conexão bancária, envio de informações ou persistência externa.
-- Documentação formatada e acessível por clique.
-- Os requisitos representam o comportamento **esperado**; o laboratório os viola deliberadamente em pontos específicos.
+## Requisitos funcionais e não funcionais
+| ID | Tipo | Requisito | Critério de aceitação |
+| --- | --- | --- | --- |
+| RF01 | Funcional | Login com usuário e senha fictícios | qa/teste123 permite o acesso; admin/admin é rejeitado. |
+| RF02 | Funcional | Recuperação de senha | Comprovar identidade sem revelar senha nem existência da conta. |
+| RF03 | Funcional | Consultar saldo | Iniciar em R$ 1.000,00 e refletir corretamente as operações. |
+| RF04 | Funcional | Depositar | Aceitar somente valor positivo e preservar os centavos. |
+| RF05 | Funcional | Sacar | Aceitar valor positivo menor ou igual ao saldo. |
+| RF06 | Funcional | Consultar extrato e saques | Exibir todas as operações, inclusive a mais recente, e permitir filtro. |
+| RF07 | Funcional | Autorizar operações | Permitir operação somente na conta do titular autenticado. |
+| RF08 | Funcional | Encerrar sessão | Voltar ao login sem perder o saldo da rodada atual. |
+| RF09 | Funcional | Reiniciar laboratório | Restaurar saldo, transações e login para uma rodada independente. |
+| RNF01 | Não funcional | Interface acessível e responsiva | Usar português e funcionar em computador e celular. |
+| RNF02 | Não funcional | Isolamento da simulação | Usar dados fictícios, sem conexão bancária, envio ou persistência externa. |
+| RNF03 | Não funcional | Documentação | Exibir conteúdo formatado e acessível por interação. |
 
 ## Dados de teste
-Conta do titular: **0001**. Conta de outro titular: **0002**. Saldo inicial: **R$ 1.000,00**. Use somente dados fictícios.
+| Dado | Valor | Uso |
+| --- | --- | --- |
+| Conta do titular | 0001 | Operações autorizadas |
+| Conta de outro titular | 0002 | Verificar controle de acesso |
+| Saldo inicial | R$ 1.000,00 | Reinício de cada rodada |
 `;
 
 const scenarios = [
-['Login válido', 'que estou na tela de login', 'informo admin e admin', 'devo acessar o painel bancário'],
-['Login inválido', 'que estou na tela de login', 'informo admin e uma senha incorreta', 'devo receber uma mensagem de credencial inválida'],
+['Login válido', 'que estou na tela de login', 'informo qa e teste123', 'devo acessar o painel bancário'],
+['Login inválido', 'que estou na tela de login', 'informo qa e uma senha incorreta', 'devo receber uma mensagem de credencial inválida'],
 ['Depósito positivo', 'que o saldo é R$ 1.000,00', 'deposito R$ 100,00', 'o saldo deve ser R$ 1.100,00'],
 ['Saque positivo', 'que o saldo é R$ 1.000,00', 'saco R$ 100,00', 'o saldo deve ser R$ 900,00'],
 ['Saque no limite', 'que o saldo é R$ 1.000,00', 'saco R$ 1.000,00', 'o saldo deve ser R$ 0,00'],
@@ -47,19 +51,27 @@ const scenarios = [
 ['Navegação da documentação', 'que estou na seção Documentação de QA', 'expando um documento', 'devo ler títulos, listas e tabelas formatadas'],
 ...bugExamples.map(b => [b.title, 'que iniciei uma rodada independente do laboratório', b.steps.join(' Em seguida, '), b.expected]),
 ];
+export const testScenarios = scenarios.map((scenario, index) => ({
+  id: `CT${String(index + 1).padStart(2, '0')}`,
+  title: scenario[0],
+  given: scenario[1],
+  when: scenario[2],
+  then: scenario[3],
+}));
+
 const cases = `## Casos de teste em Gherkin
 **20 casos planejados.** Cada cenário parte de uma rodada independente. Os resultados esperados não normalizam as falhas deliberadas.
 \n\`\`\`gherkin\nFuncionalidade: Laboratório bancário de QA\n\n${scenarios.map((s,i) => `  Cenário: CT${String(i+1).padStart(2,'0')} — ${s[0]}\n    Dado ${s[1]}\n    Quando ${s[2]}\n    Então ${s[3]}`).join('\n\n')}\n\`\`\``;
 
 const bugs = `## Gabarito do laboratório
-**Contém spoilers.** Os 11 reportes abaixo descrevem defeitos deliberados. Evidências são instruções de coleta, não capturas já realizadas.
+**Contém spoilers.** Os 11 reportes abaixo descrevem defeitos deliberados. Cada um tem uma captura da reprodução e um log local; a simulação não possui backend nem logs de servidor.
 \n${bugExamples.map(b => `# ${b.id} — ${b.title}
 **Mapeamento:** ${b.mapping}
 
 ## Info Ambiente
 **Aplicação / Página:** QA Bank / laboratório bancário 1.0\n
 **Navegador:** Chromium (exemplo; registrar versão na execução)\n
-**Sistema Operacional:** Linux (exemplo; substituir pelo ambiente real)\n
+**Sistema Operacional:** Windows\n
 **Ambiente de teste (local, homologação ou produção):** Local / simulado\n
 **Tipo de teste (manual ou automatizado):** Manual, com regressão automatizada da lógica
 
@@ -73,10 +85,12 @@ ${b.expected}
 ${b.actual}
 
 ## Evidências do Teste
-**Screenshots / Vídeos:** Capturar estado inicial, passos e resultado. Não anexados neste exemplo.
+**Screenshot:** ![Screenshot da reprodução de ${b.id}](${b.screenshot})
 
 ## Logs ou Mensagens de Erro
-${b.id === 'BUG-07' ? 'Usuário admin encontrado. Sua senha é: admin' : 'N/A'}
+\`\`\`text
+${b.log}
+\`\`\`
 
 ## Severidade
 - ${b.severity}
@@ -88,8 +102,7 @@ const riskTable = `| Risco | Impacto | Probabilidade | Mitigação |
 | Erros de saldo e autorização | Alto | Alta | Casos de limite e testes de propriedade |
 | Exposição de credenciais | Alto | Alta | Somente credenciais públicas de treinamento |
 | Evidências incompletas | Médio | Média | Checklist de captura por cenário |`;
-const plan = `# PLANO DE TESTE (MODELO)
-> Exemplo educacional preenchido para QA Bank 1.0. Valores, nomes de papéis e datas são ilustrativos.
+const plan = `# PLANO DE TESTE
 
 ## 1. Contexto do Teste
 ### 1.1 Escopo
@@ -110,10 +123,10 @@ Saldo inicial de R$ 1.000,00, credenciais fictícias disponíveis, laboratório 
 ## 3. Stakeholders
 | Papel | Nome | Responsabilidade |
 | --- | --- | --- |
-| QA | Analista QA (exemplo) | Planejar, executar e reportar |
-| Dev | Desenvolvedor (exemplo) | Manter simulação e gabarito |
-| PO | Responsável pelo portfólio (exemplo) | Validar escopo didático |
-| Gerente | Coordenador (exemplo) | Acompanhar prazo e riscos |
+| QA | Analista QA | Planejar, executar e reportar |
+| Dev | Desenvolvedor | Manter simulação e gabarito |
+| PO | Responsável pelo portfólio | Validar escopo didático |
+| Gerente | Coordenador | Acompanhar prazo e riscos |
 ### 3.1 Necessidades
 QA precisa de reprodução; Dev de entradas e saldo; PO de cobertura; Gerente de esforço, riscos e conclusão.
 
@@ -155,7 +168,7 @@ Execução = executados/planejados; sucesso = aprovados/executados; cobertura po
 ### 6.9 Dados de teste
 admin/admin, qa/teste123, inexistente; contas 0001/0002; valores 0, −100, 100, 1,15 e 1.500.
 ### 6.10 Ambiente de teste
-Execução local, Chromium e Linux exemplificativos; registrar versões reais e repetir em viewport de celular.
+Execução local, Chromium e Windows; repetir em viewport de celular.
 ### 6.11 Desvios da estratégia
 As falhas são mantidas de propósito. Testes automatizados de regressão confirmam o gabarito; testes de aceitação financeira esperam comportamento seguro e podem reprovar.
 
@@ -180,11 +193,10 @@ Nenhuma operação representa dinheiro real. Os dados deste plano são exemplos 
 O plano cobre as jornadas e os riscos da simulação em um ciclo de 40 horas.
 `;
 
-const estimate = `# RELATÓRIO DE ESTIMATIVAS DE ESFORÇO DE TESTE (MODELO)
-> Documento ilustrativo, não uma medição de esforço realizado.
+const estimate = `# RELATÓRIO DE ESTIMATIVAS DE ESFORÇO DE TESTE
 
 ## 1. Identificação
-**Projeto:** QA Bank. **Versão/Release:** 1.0. **Iteração/Ciclo:** 01. **Data:** 20/12/2026. **Responsável pela estimativa:** Analista QA (exemplo).
+**Projeto:** QA Bank. **Versão/Release:** 1.0. **Iteração/Ciclo:** 01. **Data:** 20/12/2026. **Responsável pela estimativa:** Analista QA.
 ## 2. Objetivo
 Estimar planejamento, execução de 20 casos, análise de 11 defeitos esperados e encerramento.
 ## 3. Premissas e Limitações
@@ -193,12 +205,33 @@ Uma pessoa QA, requisitos estáveis, 8 horas por dia, ferramentas locais e ambie
 ### 3.2 Limitações
 Sem histórico real: extrapolação, especialistas e votos abaixo são simulados. Não inclui correção dos defeitos intencionais nem integração bancária.
 ## 4. Abordagem de Estimativa
-Triangular cinco técnicas independentes e adotar 40 horas, distribuídas em 8 h de planejamento, 24 h de execução e 8 h de encerramento.
+Triangular cinco técnicas independentes e adotar 40 horas, com esta composição:
+
+\`\`\`text
+E_total = E_plan + E_exec + E_enc
+\`\`\`
+
 ## 5. Técnicas de Estimativa Utilizadas
 ### 5.1 Estimativa baseada em índices
-Proporção dev/teste de 50%; esforço de desenvolvimento assumido de 80 h. Cálculo: 80 × 0,50 = **40 h de teste**.
+Proporção dev/teste de 50%; esforço de desenvolvimento assumido de 80 h. Fórmula:
+
+\`\`\`text
+E_teste = E_dev × r_teste
+\`\`\`
+
 ### 5.2 Extrapolação
-Iterações anteriores fictícias: 36 h, 40 h e 44 h. Média = (36 + 40 + 44)/3 = 40 h. Fator de escopo 1,0; próxima iteração = **40 h**.
+Iterações anteriores fictícias: 36 h, 40 h e 44 h. Fórmula da média:
+
+\`\`\`text
+M = ΣEᵢ ÷ N
+\`\`\`
+
+ Com fator de escopo 1,0, a estimativa ajustada segue a fórmula:
+
+\`\`\`text
+E_aj = M × F_escopo
+\`\`\`
+
 ### 5.3 Wideband Delphi
 Participantes: QA, Dev e PO fictícios. Duas rodadas; alinhar cobertura e evidências.
 | Especialista | Rodada 1 | Rodada 2 | Final |
@@ -206,14 +239,60 @@ Participantes: QA, Dev e PO fictícios. Duas rodadas; alinhar cobertura e evidê
 | QA | 44 h | 40 h | 40 h |
 | Dev | 32 h | 38 h | 38 h |
 | PO | 48 h | 42 h | 42 h |
-Resultado final: (40 + 38 + 42)/3 = **40 h**. Divergência inicial de 16 h reduzida a 4 h com checklist de escopo.
+
+Fórmula do consenso:
+
+\`\`\`text
+E_final = ΣEᵢ ÷ N
+\`\`\`
+
+ A divergência entre as estimativas é calculada assim:
+
+\`\`\`text
+D = E_max − E_min
+\`\`\`
+
+O alinhamento de escopo orienta a convergência entre as rodadas.
 ### 5.4 Planning Poker
-Escala: 1, 2, 3, 5, 8, 13. Planejamento 3 pontos; login/recuperação 3; operações 5; extrato/autorização 5; encerramento 4 pontos agregados (duas tarefas de 2). Total **20 pontos**. Capacidade assumida: 2 h/ponto; valor final **40 h**. Pontos não equivalem a horas fora desta premissa ilustrativa.
+Escala: 1, 2, 3, 5, 8, 13. Planejamento 3 pontos; login/recuperação 3; operações 5; extrato/autorização 5; encerramento:
+
+\`\`\`text
+P_enc = ΣPᵢ
+\`\`\`
+
+ Total de pontos:
+
+\`\`\`text
+P_total = ΣPᵢ
+\`\`\`
+
+ Capacidade assumida: 2 h/ponto. Fórmula de esforço:
+
+\`\`\`text
+E = P_total × C_ponto
+\`\`\`
+
+ Pontos não equivalem a horas fora desta premissa ilustrativa.
 ### 5.5 Estimativa de três pontos
-Otimista o = 28 h, mais provável m = 40 h, pessimista p = 52 h.
-- E = (o + 4m + p)/6 = (28 + 160 + 52)/6 = **40 h**.
-- SD = (p − o)/6 = 24/6 = **4 h**.
-- Intervalo E ± SD = **36–44 h**; não é garantia de prazo.
+Estimativas: otimista O = 28 h, mais provável M = 40 h, pessimista P = 52 h.
+Estimativa esperada:
+
+\`\`\`text
+E = (O + 4M + P) ÷ 6
+\`\`\`
+
+Desvio padrão estimado:
+
+\`\`\`text
+SD = (P − O) ÷ 6
+\`\`\`
+
+Intervalo previsto; não é garantia de prazo:
+
+\`\`\`text
+Intervalo = E ± SD
+\`\`\`
+
 ## 6. Consolidação das Estimativas
 | Técnica | Esforço estimado |
 | --- | --- |
@@ -222,7 +301,7 @@ Otimista o = 28 h, mais provável m = 40 h, pessimista p = 52 h.
 | Wideband Delphi | 40 h |
 | Planning Poker | 40 h |
 | Três pontos | 40 h (36–44 h) |
-**Estimativa final adotada:** 40 h, ou 5 dias de 8 h. Justificativa: convergência construída para este exemplo, escopo pequeno e sem dependências externas. Orçamento humano: 40 × R$ 50 = R$ 2.000.
+
 ## 7. Riscos Associados à Estimativa
 ${riskTable}
 ## 8. Conclusão
@@ -261,7 +340,7 @@ Executar os 8 casos restantes, conferir severidade, concluir evidências e comun
 ### 2.1 Identificação
 Projeto QA Bank; release 1.0; nível sistema/aceitação, com suporte de componente; conclusão 25/12/2026; responsável Analista QA (exemplo).
 ### 2.2 Resumo do Teste
-20 casos de login, recuperação, operações, extrato, autorização e navegação. Tipos: funcional, segurança e usabilidade; observação de resposta local. Ambiente: Chromium/Linux ilustrativos, computador e celular.
+20 casos de login, recuperação, operações, extrato, autorização e navegação. Tipos: funcional, segurança e usabilidade; observação de resposta local. Ambiente: Chromium e Windows, computador e celular.
 ### 2.3 Avaliação da Qualidade do Produto
 Critérios de saída de execução: **sim** (100% dos casos). Critérios de segurança bancária: **não**. Qualidade suficiente para treino isolado; inadequada para banco real. Pontos positivos: jornadas simples e reprodução clara. Problemas: saldo, credenciais, extrato e autorização.
 ### 2.4 Desvios do Plano de Teste
@@ -306,10 +385,12 @@ Todos os resultados neste documento são exemplos coerentes do ciclo proposto, n
 `;
 
 export const documents = [
-  { id: 'requisitos', label: 'Requisitos', description: 'O que o sistema deve fazer', tag: '09 requisitos', content: requirements },
+  { id: 'requisitos', label: 'Requisitos', description: 'O que o sistema deve fazer', tag: '12 requisitos', content: requirements },
   { id: 'casos', label: 'Casos de teste', description: 'Cenários escritos em Gherkin', tag: '20 cenários', content: cases },
   { id: 'bugs', label: 'Bugs encontrados', description: 'Reportes e gabarito do laboratório', tag: '11 reportes', content: bugs },
   { id: 'plano', label: 'Plano de teste', description: 'Escopo, estratégia e critérios', tag: 'Estratégia', content: plan },
   { id: 'estimativa', label: 'Relatório de estimativa', description: 'Técnicas e esforço de teste', tag: '40 horas', content: estimate },
   { id: 'conclusao', label: 'Relatório de conclusão', description: 'Progresso, resultados e aprendizados', tag: 'Ciclo 01', content: completion },
+  { id: 'grafana', label: 'Grafana', description: 'Painéis e consultas de logs locais', tag: 'Observabilidade', content: 'Abra o Grafana local para consultar os painéis e os registros enviados ao Loki.' },
+  { id: 'github', label: 'GitHub', description: 'Perfil e projetos públicos', tag: 'Código', content: 'Acesse meu perfil no GitHub para conhecer meus projetos.' },
 ];

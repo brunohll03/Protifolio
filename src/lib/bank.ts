@@ -1,6 +1,7 @@
 // Educational sandbox only. All identities and money below are fictitious.
 // OWASP Top 10 (2021), A07 Authentication Failures and A02 Cryptographic Failures:
 // intentionally weak credentials embedded in the client; never use real credentials.
+// BUG-10 / OWASP A07: admin/admin remains intentionally accepted for discovery; never present it as the normal test login.
 export const mockUsers = [{ username: 'admin', password: 'admin', name: 'Administrador' }, { username: 'qa', password: 'teste123', name: 'Analista QA' }];
 export type Operation = 'deposit' | 'withdraw';
 export type Transaction = { id: number; kind: Operation; amount: number; account: string; time: string };

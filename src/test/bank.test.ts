@@ -3,7 +3,7 @@ import { authenticate, recoverPassword, applyOperation, statement } from '../lib
 
 // Regression tests preserve deliberate training defects, NOT production banking rules.
 describe('Contrato do laboratório deliberadamente vulnerável', () => {
-  it('aceita credencial fictícia admin/admin e rejeita senha diferente', () => {
+  it('admin/admin é uma falha intencional de credencial fraca (OWASP A07)', () => {
     expect(authenticate('admin', 'admin')?.username).toBe('admin');
     expect(authenticate('admin', 'errada')).toBeUndefined();
   });

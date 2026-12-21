@@ -1,0 +1,43 @@
+loki.source.file "app_logs" {                  // Define a coleta de logs
+  targets = [                                 // Define os arquivos monitorados
+    {
+      __path__ = "/var/log/app/*.log",         // Monitora arquivos com extensão .log
+      app = "meu-software",                   // Identifica a aplicação
+      environment = "development",          // Identifica o ambiente
+    },
+  ]
+
+  file_match {                                // Configura a descoberta de arquivos
+    enabled = true                            // Habilita a descoberta automática
+    sync_period = "5s"                        // Procura novos arquivos a cada 5 segundos
+  }
+
+  forward_to = [loki.write.local.receiver]     // Encaminha os logs ao componente de envio
+}
+
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+  refresh_interval = "5s"
+}
+
+discovery.relabel "containers" {
+  targets = discovery.docker.containers.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex = "/(.*)"
+    target_label = "container"
+  }
+}
+
+loki.source.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+  targets = discovery.relabel.containers.output
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {                          // Define o envio dos logs
+  endpoint {                                  // Configura o destino
+    url = "http://loki:3100/loki/api/v1/push"   // Endpoint de recebimento do Loki
+  }
+}

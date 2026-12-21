@@ -1,0 +1,77 @@
+{
+  "uid": "portfolio-observability",
+  "title": "Observabilidade do Portfólio",
+  "description": "Eventos enviados pelo navegador: visitas, cliques, requisições e erros.",
+  "tags": ["portfolio", "loki", "qa"],
+  "timezone": "browser",
+  "schemaVersion": 40,
+  "version": 1,
+  "refresh": "10s",
+  "time": { "from": "now-6h", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Eventos por tipo (janela de 5 min)",
+      "description": "Volume de visitas, cliques, requisições e erros ao longo do tempo.",
+      "datasource": { "type": "loki", "uid": "loki-portfolio" },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [{ "refId": "A", "expr": "sum by (type) (count_over_time({app=\"portfolio\", environment=\"development\", source=\"browser\"} | json | type=~\"page_view|click|network|network_error|window_error|unhandled_rejection\" [5m]))", "queryType": "range", "editorMode": "code" }],
+      "fieldConfig": { "defaults": { "unit": "short", "custom": { "drawStyle": "line", "lineInterpolation": "smooth", "lineWidth": 2, "showPoints": "never" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "list", "placement": "bottom" }, "tooltip": { "mode": "multi", "sort": "desc" } }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Latência p95 das requisições",
+      "description": "Percentil 95 da duração das chamadas fetch e XHR registradas pelo site.",
+      "datasource": { "type": "loki", "uid": "loki-portfolio" },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [{ "refId": "A", "expr": "quantile_over_time(0.95, {app=\"portfolio\", environment=\"development\", source=\"browser\"} | json | type=\"network\" | unwrap durationMs | __error__=\"\" [5m])", "queryType": "range", "editorMode": "code" }],
+      "fieldConfig": { "defaults": { "unit": "ms", "custom": { "drawStyle": "line", "lineWidth": 2, "showPoints": "never" } }, "overrides": [] },
+      "options": { "legend": { "displayMode": "hidden", "placement": "bottom" }, "tooltip": { "mode": "single" } }
+    },
+    {
+      "id": 3,
+      "type": "logs",
+      "title": "Todos os eventos do navegador",
+      "description": "Fluxo completo de eventos de telemetria do portfólio.",
+      "datasource": { "type": "loki", "uid": "loki-portfolio" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 8 },
+      "targets": [{ "refId": "A", "expr": "{app=\"portfolio\", environment=\"development\", source=\"browser\"} | json", "queryType": "range", "editorMode": "code" }],
+      "options": { "showTime": true, "showLabels": false, "showCommonLabels": false, "wrapLogMessage": true, "prettifyLogMessage": true, "enableLogDetails": true, "dedupStrategy": "none", "sortOrder": "Descending" }
+    },
+    {
+      "id": 4,
+      "type": "logs",
+      "title": "Cliques e navegação",
+      "description": "Elementos clicados, visitas e mudanças de rota.",
+      "datasource": { "type": "loki", "uid": "loki-portfolio" },
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 18 },
+      "targets": [{ "refId": "A", "expr": "{app=\"portfolio\", environment=\"development\", source=\"browser\"} | json | type=~\"click|page_view|navigation\"", "queryType": "range", "editorMode": "code" }],
+      "options": { "showTime": true, "showLabels": false, "showCommonLabels": false, "wrapLogMessage": true, "prettifyLogMessage": true, "enableLogDetails": true, "dedupStrategy": "none", "sortOrder": "Descending" }
+    },
+    {
+      "id": 5,
+      "type": "logs",
+      "title": "Requisições HTTP",
+      "description": "Chamadas fetch e XHR com método, URL, status e duração.",
+      "datasource": { "type": "loki", "uid": "loki-portfolio" },
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 18 },
+      "targets": [{ "refId": "A", "expr": "{app=\"portfolio\", environment=\"development\", source=\"browser\"} | json | type=\"network\"", "queryType": "range", "editorMode": "code" }],
+      "options": { "showTime": true, "showLabels": false, "showCommonLabels": false, "wrapLogMessage": true, "prettifyLogMessage": true, "enableLogDetails": true, "dedupStrategy": "none", "sortOrder": "Descending" }
+    },
+    {
+      "id": 6,
+      "type": "logs",
+      "title": "Falhas e erros JavaScript",
+      "description": "Falhas de rede, erros de execução e rejeições não tratadas.",
+      "datasource": { "type": "loki", "uid": "loki-portfolio" },
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 27 },
+      "targets": [{ "refId": "A", "expr": "{app=\"portfolio\", environment=\"development\", source=\"browser\"} | json | type=~\"network_error|window_error|unhandled_rejection\"", "queryType": "range", "editorMode": "code" }],
+      "options": { "showTime": true, "showLabels": false, "showCommonLabels": false, "wrapLogMessage": true, "prettifyLogMessage": true, "enableLogDetails": true, "dedupStrategy": "none", "sortOrder": "Descending" }
+    }
+  ],
+  "annotations": { "list": [{ "builtIn": 1, "datasource": { "type": "grafana", "uid": "-- Grafana --" }, "enable": true, "hide": true, "iconColor": "rgba(0, 211, 255, 1)", "name": "Annotations & Alerts", "type": "dashboard" }] },
+  "links": []
+}

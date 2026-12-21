@@ -1,0 +1,26 @@
+auth_enabled: false                 # Desabilita o modo multitenant
+
+server:                             # Configura o servidor Loki
+  http_listen_port: 3100            # Define a porta HTTP
+
+common:                             # Configurações gerais do Loki
+  ring:                             # Gerencia as instâncias do Loki
+    instance_addr: 127.0.0.1        # Endereço da instância local
+    kvstore:                        # Armazenamento do estado do anel
+      store: inmemory               # Armazena o estado em memória
+  replication_factor: 1             # Define uma única réplica
+  path_prefix: /tmp/loki             # Diretório interno de trabalho
+
+schema_config:                      # Configura o esquema de armazenamento
+  configs:                          # Lista de configurações
+    - from: 2020-05-15              # Data de início de validade do esquema
+      store: tsdb                   # Define o mecanismo de indexação
+      object_store: filesystem      # Utiliza armazenamento em arquivos
+      schema: v13                   # Versão do esquema de armazenamento
+      index:                        # Configuração dos índices
+        prefix: index_              # Prefixo dos índices
+        period: 24h                 # Período de cada índice
+
+storage_config:                     # Configura o armazenamento dos logs
+  filesystem:                       # Utiliza o sistema de arquivos
+    directory: /tmp/loki/chunks     # Diretório dos blocos de logs

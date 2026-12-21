@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { initPortfolioTelemetry } from "../lib/portfolio-telemetry";
 
 function NotFoundComponent() {
   return (
@@ -81,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Bruno Henrique — Portfólio de QA" },
+      { title: "Bruno Lima — Portfólio de QA" },
       { name: "description", content: "Trajetória em qualidade de software e laboratório de testes simulado." },
-      { name: "author", content: "Bruno Henrique" },
-      { property: "og:title", content: "Bruno Henrique — Portfólio de QA" },
+      { name: "author", content: "Bruno Lima" },
+      { property: "og:title", content: "Bruno Lima — Portfólio de QA" },
       { property: "og:description", content: "Trajetória em qualidade de software e laboratório de testes simulado." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -122,6 +123,106 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    initPortfolioTelemetry();
+  }, []);
+
+  useEffect(() => {
+    let activeDrag: {
+      pointerId: number;
+      startY: number;
+      startScrollY: number;
+      startTarget: EventTarget | null;
+      moved: boolean;
+    } | null = null;
+    let blockedClickTarget: EventTarget | null = null;
+    let blockedClickUntil = 0;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" || event.button !== 0) return;
+      if (event.target instanceof Element && event.target.closest(
+        "input, textarea, select, [contenteditable='true'], [data-no-page-drag]",
+      )) return;
+
+      activeDrag = {
+        pointerId: event.pointerId,
+        startY: event.clientY,
+        startScrollY: window.scrollY,
+        startTarget: event.target,
+        moved: false,
+      };
+    };
+
+    const handlePointerMove = (event: PointerEvent) => {
+      const drag = activeDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+
+      const deltaY = event.clientY - drag.startY;
+      if (!drag.moved && Math.abs(deltaY) < 5) return;
+
+      if (!drag.moved) {
+        drag.moved = true;
+        document.documentElement.classList.add("page-dragging");
+        window.getSelection()?.removeAllRanges();
+      }
+
+      window.scrollTo({ left: window.scrollX, top: drag.startScrollY - deltaY, behavior: "instant" });
+      event.preventDefault();
+    };
+
+    const handlePointerEnd = (event: PointerEvent) => {
+      const drag = activeDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+
+      if (drag.moved) {
+        blockedClickTarget = drag.startTarget;
+        blockedClickUntil = Date.now() + 400;
+      }
+      activeDrag = null;
+      document.documentElement.classList.remove("page-dragging");
+    };
+
+    const handleClick = (event: MouseEvent) => {
+      const startTarget = blockedClickTarget;
+      if (!startTarget) return;
+      if (Date.now() > blockedClickUntil) {
+        blockedClickTarget = null;
+        return;
+      }
+
+      const clickTarget = event.target;
+      const sameArea = clickTarget === startTarget
+        || (startTarget instanceof Node && clickTarget instanceof Node && startTarget.contains(clickTarget))
+        || (startTarget instanceof Node && clickTarget instanceof Node && clickTarget.contains(startTarget));
+      if (!sameArea) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      blockedClickTarget = null;
+    };
+
+    const preventNativeDrag = (event: DragEvent) => {
+      if (activeDrag) event.preventDefault();
+    };
+
+    window.addEventListener("pointerdown", handlePointerDown, true);
+    window.addEventListener("pointermove", handlePointerMove, { capture: true, passive: false });
+    window.addEventListener("pointerup", handlePointerEnd, true);
+    window.addEventListener("pointercancel", handlePointerEnd, true);
+    window.addEventListener("click", handleClick, true);
+    document.addEventListener("dragstart", preventNativeDrag, true);
+
+    return () => {
+      window.removeEventListener("pointerdown", handlePointerDown, true);
+      window.removeEventListener("pointermove", handlePointerMove, true);
+      window.removeEventListener("pointerup", handlePointerEnd, true);
+      window.removeEventListener("pointercancel", handlePointerEnd, true);
+      window.removeEventListener("click", handleClick, true);
+      document.removeEventListener("dragstart", preventNativeDrag, true);
+      document.documentElement.classList.remove("page-dragging");
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
