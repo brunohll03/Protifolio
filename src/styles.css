@@ -52,6 +52,7 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 .lab-section .lab-warning { background: rgba(249,216,150,.1); border-color: rgba(249,216,150,.28); color: #ffe0a1; }
 .lab-section .bank-shell { --primary: #820AD1; --primary-foreground: #fff; --secondary: #f4eef8; --accent: #ecdcf6; --background: #fff; --foreground: #24162d; --card: #fff; --muted-foreground: #796785; --border: #e5d9ed; --input: #e5d9ed; --ring: #820AD1; --popover: #fff; --popover-foreground: #24162d; --accent-foreground: #820AD1; color-scheme: light; color: var(--foreground); background: var(--card); border-color: var(--border); box-shadow: 0 24px 70px rgba(10,3,18,.32); }
 .lab-section .bank-shell .bank-brand>svg { color: #820AD1; }
+.lab-section .bank-shell { width: 100%; max-width: 1000px; margin-inline: auto; }
 .lab-section .bank-shell .bank-brand>strong { color: #24162d; }
 .lab-section .bank-shell .bank-demo { background: #f5ebfb; border-color: #e5d9ed; color: #744b8f; }
 .lab-section .bank-shell .credentials,.lab-section .bank-shell .balance-card,.lab-section .bank-shell .bank-bottom { background: #fbf8fd; }
@@ -1338,5 +1339,114 @@ textarea,
 
   .profile-skill-card > p {
     min-height: 0;
+  }
+}
+
+.lab-section .bank-topbar {
+  height: 52px;
+  padding-inline: 22px;
+}
+
+.lab-section .bank-login-layout {
+  gap: 32px;
+  padding: 14px 28px;
+}
+
+.lab-section .bank-intro h3 {
+  margin: 10px 0 8px;
+  font-size: 22px;
+}
+
+.lab-section .intro-steps {
+  margin-top: 12px;
+}
+
+.lab-section .credentials {
+  margin-top: 14px;
+  padding: 10px;
+}
+
+.lab-section .login-form {
+  padding: 14px 18px 10px;
+}
+
+.lab-section .form-icon {
+  width: 28px;
+  height: 28px;
+  margin-bottom: 8px;
+}
+
+.lab-section .login-form label,
+.lab-section .operation-form label {
+  margin: 10px 0 3px;
+}
+
+.lab-section .login-form input,
+.lab-section .operation-form input {
+  height: 31px;
+  padding-block: 6px;
+}
+
+.lab-section .login-submit {
+  margin-top: 11px;
+  padding: 9px 12px;
+}
+
+.lab-section .forgot-button {
+  margin-top: 7px;
+}
+
+.lab-section .simulation-note {
+  margin-top: 10px;
+}
+
+.lab-section .bank-dashboard {
+  padding: 16px 24px;
+}
+
+.lab-section .statement-heading {
+  margin: 16px 0 6px;
+}
+
+.lab-section .bank-bottom {
+  padding: 7px 22px;
+}
+
+@media(max-width:900px) {
+  .lab-section .bank-login-layout {
+    gap: 18px;
+    padding: 16px;
+  }
+}
+
+@media(max-width:600px) {
+  .lab-section .bank-topbar {
+    height: 52px;
+  }
+
+  .lab-section .bank-login-layout {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .lab-section .credentials {
+    margin-top: 13px;
+  }
+
+  .lab-section .login-form {
+    padding: 14px;
+  }
+
+  .lab-section .login-form input,
+  .lab-section .operation-form input {
+    height: 44px;
+  }
+
+  .lab-section .bank-dashboard {
+    padding: 14px;
+  }
+
+  .lab-section .bank-bottom {
+    padding: 7px 14px;
   }
 }
