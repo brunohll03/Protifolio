@@ -1235,7 +1235,14 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 
 body,
 body * {
-  cursor: url('/images/bug-cursor.svg') 18 18, auto !important;
+  cursor: url('/images/bug-cursor.svg') 14 14, auto !important;
+}
+
+.lab-section .bank-shell,
+.lab-section .bank-shell *,
+.lab-select-content,
+.lab-select-content * {
+  cursor: default !important;
 }
 
 html.page-dragging {
@@ -1245,17 +1252,6 @@ html.page-dragging {
 html.page-dragging,
 html.page-dragging * {
   user-select: none !important;
-}
-
-input[type='text'],
-input[type='password'],
-input[type='email'],
-input[type='search'],
-input[type='tel'],
-input[type='url'],
-textarea,
-[contenteditable='true'] {
-  cursor: text !important;
 }
 
 @media (max-width: 900px) {
@@ -1449,5 +1445,17 @@ textarea,
 
   .lab-section .bank-bottom {
     padding: 7px 14px;
+  }
+}
+
+.lab-section.section {
+  padding-top: 82px;
+  padding-bottom: 90px;
+}
+
+@media(max-width:600px) {
+  .lab-section.section {
+    padding-top: 54px;
+    padding-bottom: 56px;
   }
 }
