@@ -175,8 +175,8 @@ function GrafanaCard() {
     <article className="documentation-card grafana-document-card">
       <span className="grafana-document-label">OBSERVABILIDADE</span>
       <h3>Logs do laboratório</h3>
-      <p>Abra o Grafana local para consultar os painéis e os registros enviados ao Loki.</p>
-      <a className="button-primary doc-grafana-link" href="http://localhost:3000/d/portfolio-observability/observabilidade-do-portfolio" target="_blank" rel="noreferrer">
+      <p>Acesse o Grafana Cloud para consultar os painéis e os registros enviados ao Loki.</p>
+      <a className="button-primary doc-grafana-link" href="https://copperimpatiens984.grafana.net/a/grafana-kowalski-app/apps/1948/overview?from=now-6h&to=now&timezone=browser" target="_blank" rel="noreferrer">
         Abrir Grafana <ArrowUpRight size={16} />
       </a>
     </article>

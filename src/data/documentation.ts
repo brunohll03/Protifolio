@@ -334,6 +334,6 @@ export const documents = [
   { id: 'bugs', label: 'Bugs encontrados', description: 'Reportes e gabarito do laboratório', tag: '11 reportes', content: bugs },
   { id: 'performance', label: 'Performance', description: 'Simulação de carga com Locust e Python', tag: 'Locust', content: '' },
   { id: 'conclusao', label: 'Relatório de conclusão', description: 'Progresso, resultados e aprendizados', tag: 'Ciclo 01', content: completion },
-  { id: 'grafana', label: 'Grafana', description: 'Painéis e consultas de logs locais', tag: 'Observabilidade', content: 'Abra o Grafana local para consultar os painéis e os registros enviados ao Loki.' },
+  { id: 'grafana', label: 'Grafana', description: 'Painéis e consultas de observabilidade', tag: 'Observabilidade', content: 'Acesse o Grafana Cloud para consultar os painéis e os registros enviados ao Loki.' },
   { id: 'github', label: 'GitHub', description: 'Perfil e projetos públicos', tag: 'Código', content: 'Acesse meu perfil no GitHub para conhecer meus projetos.' },
 ];
