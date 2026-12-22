@@ -53,6 +53,7 @@ h1,h2,h3,h4,p { margin: 0; } h1,h2,h3 { font-family: 'Manrope', sans-serif; } sv
 .lab-section .bank-shell { --primary: #820AD1; --primary-foreground: #fff; --secondary: #f4eef8; --accent: #ecdcf6; --background: #fff; --foreground: #24162d; --card: #fff; --muted-foreground: #796785; --border: #e5d9ed; --input: #e5d9ed; --ring: #820AD1; --popover: #fff; --popover-foreground: #24162d; --accent-foreground: #820AD1; color-scheme: light; color: var(--foreground); background: var(--card); border-color: var(--border); box-shadow: 0 24px 70px rgba(10,3,18,.32); }
 .lab-section .bank-shell .bank-brand>svg { color: #820AD1; }
 .lab-section .bank-shell { width: 100%; max-width: 1000px; margin-inline: auto; }
+.lab-section .lab-warning { width: 100%; max-width: 1000px; margin-inline: auto; }
 .lab-section .bank-shell .bank-brand>strong { color: #24162d; }
 .lab-section .bank-shell .bank-demo { background: #f5ebfb; border-color: #e5d9ed; color: #744b8f; }
 .lab-section .bank-shell .credentials,.lab-section .bank-shell .balance-card,.lab-section .bank-shell .bank-bottom { background: #fbf8fd; }
