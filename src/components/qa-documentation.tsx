@@ -81,7 +81,6 @@ function PerformanceDashboard() {
       <header className="performance-dashboard-heading">
         <div>
           <span className="performance-kicker">LOAD TEST · LOCUST + PYTHON</span>
-          <h3>Portfólio de QA</h3>
           <p>Requisições à página, telemetria e arquivos estáticos do projeto.</p>
         </div>
       </header>
