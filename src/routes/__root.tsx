@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { initPortfolioTelemetry } from "../lib/portfolio-telemetry";
+import { initGrafanaFaro } from "../lib/faro";
 
 function NotFoundComponent() {
   return (
@@ -125,7 +126,10 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   useEffect(() => {
-    initPortfolioTelemetry();
+    initGrafanaFaro();
+    if (import.meta.env.DEV && !import.meta.env["VITE_FARO_URL"]?.trim()) {
+      initPortfolioTelemetry();
+    }
   }, []);
 
   useEffect(() => {
