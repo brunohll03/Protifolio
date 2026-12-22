@@ -212,9 +212,12 @@ export function CareerTimeline() {
               </div>
             </div>
             {yearGroup.milestones.map((milestone, itemIndex) => {
-              const side = yearGroup.milestones.length > 1
-                ? itemIndex === 0 ? 'above' : 'below'
-                : groupIndex % 2 === 0 ? 'above' : 'below';
+              const side =
+                yearGroup.year === '2025' && milestone.subtitle === 'CPqD' ? 'above'
+                  : yearGroup.year === '2026' && milestone.subtitle === 'PUC Campinas' ? 'below'
+                    : yearGroup.milestones.length > 1
+                      ? itemIndex === 0 ? 'above' : 'below'
+                      : groupIndex % 2 === 0 ? 'above' : 'below';
               const cardTop = side === 'above' ? 8 : waveY + 52;
 
               return <article
