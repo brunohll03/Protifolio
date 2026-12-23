@@ -253,6 +253,5 @@ export function CareerTimeline() {
         })}
       </div>
     </div>
-    <p className="timeline-note">Arraste com o mouse ou deslize para acompanhar minha trajetória.</p>
   </section>;
 }
